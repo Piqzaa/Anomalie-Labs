@@ -27,7 +27,7 @@
         <button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English" title="English"><span class="flag flag-gb" aria-hidden="true"></span>EN</button>
       </div>
       <button type="button" class="motion-control" id="motion" aria-label="Mettre les effets en pause" title="Mettre les effets en pause" hidden><span aria-hidden="true"></span></button>
-      <a class="outline top-join" href="#waitlist" data-i="earlyLink">Liste d’attente bientôt ouverte</a>
+      <a class="outline top-join" href="#waitlist" data-i="join">Me prévenir du lancement</a>
     </div>
   </header>
   <main id="top">
@@ -40,10 +40,10 @@
           <h1 id="title"><span data-i="titleFirst">Une lampe d’ambiance.</span> <strong data-i="titleSecond">Un spécimen à l’intérieur.</strong></h1>
           <p class="hero-desc" data-i="intro">Chaque lampe Anomalie Labs renferme une anomalie à collectionner. Allume The Watcher, notre premier spécimen, et son œil violet sort de l’ombre.</p>
           <div class="hero-actions">
-            <a class="primary" href="#waitlist" data-i="earlyLink">Liste d’attente bientôt ouverte</a>
+            <a class="primary" href="#waitlist" data-i="join">Me prévenir du lancement</a>
             <a class="secondary" href="#watcher" data-i="discover">Voir le Watcher</a>
           </div>
-          <p class="hero-note" data-i="earlyNote">La liste d’attente ouvrira bientôt. Elle servira à partager les premières photos du prototype et à annoncer la première série si elle se confirme.</p>
+          <p class="hero-note" data-i="heroNote">Reçois les photos du prototype et une alerte si la première série se confirme. Gratuit, sans commande.</p>
         </div>
         <figure class="specimen" id="specimen">
           <div class="stage">
@@ -96,12 +96,21 @@
     <div class="lab-band wait-band" data-ambient>
       <div class="ambient-field" aria-hidden="true"></div>
       <section class="waitlist wrap" id="waitlist" aria-labelledby="wait-title">
-        <div class="wait-card wait-card-preview">
+        <div class="wait-card">
           <div>
             <p class="eyebrow" data-i="joinUpper">LISTE D’ATTENTE</p>
-            <h2 id="wait-title" data-i="earlyTitle">La liste du Watcher ouvre bientôt.</h2>
-            <p data-i="earlyNote">La liste d’attente ouvrira bientôt. Elle servira à partager les premières photos du prototype et à annoncer la première série si elle se confirme.</p>
+            <h2 id="wait-title" data-i="waitTitle">Suis la fabrication du Watcher.</h2>
+            <p data-i="waitBody">Tu recevras les premières photos du prototype quand il sera prêt. Si la première série se confirme, on te le dira par e-mail.</p>
           </div>
+          <form id="signup" action="https://formspree.io/f/xdezkznw" method="post" data-provider="formspree">
+            <label for="email" data-i="email">Adresse e-mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" placeholder="toi@exemple.fr" maxlength="254" required>
+            <div class="trap" aria-hidden="true"><label for="company">Company</label><input id="company" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+            <label class="consent"><input type="checkbox" name="consent" value="watcher-email-v1" required><span data-i="consent">J’accepte de recevoir par e-mail les nouvelles du Watcher.</span></label>
+            <button class="primary" type="submit" data-i="submit">M’inscrire à la liste d’attente</button>
+            <p id="form-status" role="status" aria-live="polite"></p>
+            <p class="form-note"><span data-i="noOrder">Inscription gratuite, sans commande.</span> <button type="button" class="text-button" id="privacy-open" data-i="privacy">Confidentialité</button></p>
+          </form>
         </div>
       </section>
     </div>
@@ -165,5 +174,12 @@
     <a class="brand" href="#top" aria-label="Anomalie Labs"><img src="./assets/mark.svg" alt="" width="29" height="29"><span>ANOMALIE<small>LABS</small></span></a>
     <span data-i="footer">Univers de fiction · Visuels conceptuels</span>
   </footer>
+  <dialog id="privacy" data-controller="Alexandre Berrel" data-contact="dev@alexbuild.fr">
+    <form method="dialog"><button class="outline" type="submit" data-i="close">Fermer</button></form>
+    <h2 data-i="privacy">Confidentialité</h2>
+    <p data-i="privacyExternal">Avec ton accord, Anomalie Labs utilise ton adresse e-mail et la langue choisie pour te donner des nouvelles du Watcher pendant la campagne de liste d’attente. Formspree traite le formulaire. Tu peux te désinscrire à tout moment en écrivant au contact indiqué ci-dessous.</p>
+    <p id="privacy-rights" data-i="privacyRights" hidden>Tu peux utiliser le contact ci-dessous pour demander l’accès à tes données, leur rectification, leur effacement ou exercer tes autres droits. Tu peux aussi adresser une réclamation à la CNIL.</p>
+    <p id="privacy-contact" hidden></p>
+  </dialog>
 </body>
 </html>

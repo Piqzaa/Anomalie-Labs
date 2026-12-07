@@ -60,6 +60,7 @@ const english = {
   footer: 'Fictional universe · Concept art',
   close: 'Close',
   privacyText: 'With your consent, we use your email address and chosen language to share Watcher updates during the waitlist campaign. Access is limited to the people managing the waitlist and its hosting providers. You can leave at any time using the personal link shown after signing up.',
+  privacyExternal: 'With your consent, Anomalie Labs uses your email address and chosen language to share Watcher updates during the waitlist campaign. Formspree processes the form. You can unsubscribe at any time by emailing the contact below.',
   privacyRights: 'Use the contact below to request access, correction or deletion, or to exercise your other rights. You can also lodge a complaint with the French data protection authority (CNIL).',
   heroAlt: 'AI render of the complete Watcher lamp on a desk, with a creature inside a violet-lit capsule',
   macroAlt: 'Concept art close-up of the violet iris and tentacles'
@@ -89,6 +90,7 @@ const labels = {
 };
 
 const form = document.querySelector('#signup');
+const usesFormspree = form?.dataset.provider === 'formspree';
 const status = document.querySelector('#form-status');
 const button = form?.querySelector('button[type="submit"]');
 const email = form?.querySelector('#email');
@@ -111,7 +113,7 @@ const privacy = document.querySelector('#privacy');
 const contact = document.querySelector('#privacy-contact');
 const privacyRights = document.querySelector('#privacy-rights');
 const params = new URLSearchParams(location.search);
-const removalToken = new URLSearchParams(location.hash.slice(1)).get('remove');
+const removalToken = usesFormspree ? null : new URLSearchParams(location.hash.slice(1)).get('remove');
 let stored;
 try { stored = localStorage.getItem('anomalie-language'); } catch {}
 let lang = ['fr', 'en'].includes(params.get('lang')) ? params.get('lang') : stored;
@@ -328,7 +330,11 @@ light.addEventListener('click', () => {
 
 if (privacy) {
   document.querySelector('#privacy-open').addEventListener('click', () => privacy.showModal());
-  fetch('/api/privacy').then(response => response.json()).then(data => { legal = data; renderLegal(); }).catch(() => {});
+  if (usesFormspree) {
+    legal = { controller: privacy.dataset.controller, contact: privacy.dataset.contact };
+  } else {
+    fetch('/api/privacy').then(response => response.json()).then(data => { legal = data; renderLegal(); }).catch(() => {});
+  }
 }
 
 if (form && removalToken) {
@@ -347,15 +353,22 @@ form?.addEventListener('submit', async event => {
   renderFormStatus();
   button.disabled = true;
   try {
-    const response = await fetch(removalToken ? '/api/remove' : '/api/waitlist', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(removalToken ? { token: removalToken } : {
-        email: email.value, lang, company: form.elements.company.value, consent: form.elements.consent.checked
-      })
-    });
+    let response;
+    if (usesFormspree) {
+      const body = new FormData(form);
+      body.set('lang', lang);
+      response = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body });
+    } else {
+      response = await fetch(removalToken ? '/api/remove' : '/api/waitlist', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(removalToken ? { token: removalToken } : {
+          email: email.value, lang, company: form.elements.company.value, consent: form.elements.consent.checked
+        })
+      });
+    }
     if (response.ok) {
-      const { token } = await response.json();
+      const { token } = usesFormspree ? {} : await response.json();
       formState = removalToken ? 'removed' : 'success';
       if (token) removalLink = '/?' + new URLSearchParams({ lang }) + '#remove=' + token;
       form.reset();
