@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#09080d">
+  <title>Anomalie Labs — Lampes de spécimens</title>
+  <meta name="description" content="Chaque lampe Anomalie Labs renferme une anomalie à collectionner. Découvre The Watcher, le premier spécimen.">
+  <meta property="og:title" content="Anomalie Labs — Lampes de spécimens">
+  <meta property="og:description" content="Une lampe d’ambiance. Un spécimen à l’intérieur. Découvre The Watcher, le premier modèle en développement.">
+  <meta property="og:image" content="https://piqzaa.github.io/Anomalie-Labs/assets/watcher-bureau.webp">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="./assets/watcher-bureau.webp" as="image">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <header class="top wrap">
+    <a class="brand" href="#top" aria-label="Anomalie Labs">
+      <img src="./assets/mark.svg" alt="" width="34" height="34">
+      <span>ANOMALIE<small>LABS</small></span>
+    </a>
+    <div class="top-actions">
+      <a class="nav-collection" href="#collection" data-i="navCollection">Collection</a>
+      <div class="language" role="group" aria-label="Langue / Language">
+        <button type="button" data-lang="fr" aria-pressed="true" lang="fr" aria-label="Français" title="Français"><span class="flag flag-fr" aria-hidden="true"></span>FR</button>
+        <button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English" title="English"><span class="flag flag-gb" aria-hidden="true"></span>EN</button>
+      </div>
+      <button type="button" class="motion-control" id="motion" aria-label="Mettre les effets en pause" title="Mettre les effets en pause" hidden><span aria-hidden="true"></span></button>
+      <a class="outline top-join" href="#waitlist" data-i="earlyLink">Liste d’attente bientôt ouverte</a>
+    </div>
+  </header>
+  <main id="top">
+    <div class="lab-band arrival-band" data-ambient>
+      <div class="ambient-field" aria-hidden="true"></div>
+      <div class="field-particles" aria-hidden="true"></div>
+      <section class="hero wrap" aria-labelledby="title">
+        <div class="hero-copy">
+          <p class="eyebrow" data-i="classification">L’ÉTRANGE PREND CORPS</p>
+          <h1 id="title"><span data-i="titleFirst">Une lampe d’ambiance.</span> <strong data-i="titleSecond">Un spécimen à l’intérieur.</strong></h1>
+          <p class="hero-desc" data-i="intro">Chaque lampe Anomalie Labs renferme une anomalie à collectionner. Allume The Watcher, notre premier spécimen, et son œil violet sort de l’ombre.</p>
+          <div class="hero-actions">
+            <a class="primary" href="#waitlist" data-i="earlyLink">Liste d’attente bientôt ouverte</a>
+            <a class="secondary" href="#watcher" data-i="discover">Voir le Watcher</a>
+          </div>
+          <p class="hero-note" data-i="earlyNote">La liste d’attente ouvrira bientôt. Elle servira à partager les premières photos du prototype et à annoncer la première série si elle se confirme.</p>
+        </div>
+        <figure class="specimen" id="specimen">
+          <div class="stage">
+            <div class="stage-grid" aria-hidden="true"></div>
+            <div class="optics" aria-hidden="true"><div class="optics-orbit"></div><div class="optics-orbit orbit-outer"></div></div>
+            <div class="stage-photo">
+              <img class="specimen-image" src="./assets/watcher-bureau.webp" alt="Rendu IA de la lampe Watcher entière sur un bureau, avec une créature dans une capsule éclairée en violet" data-alt="heroAlt" width="1440" height="1080" fetchpriority="high">
+              <img class="specimen-image specimen-shade" src="./assets/watcher-bureau.webp" alt="" width="1440" height="1080">
+            </div>
+            <div class="scan-beam" aria-hidden="true"></div>
+            <div class="viewer" hidden></div>
+            <div class="reticle" aria-hidden="true"></div>
+            <div class="stage-top"><a href="#watcher" data-i="stageSpecimen">001 / THE WATCHER</a><span data-i="concept">RENDU IA DU CONCEPT</span></div>
+          </div>
+          <figcaption class="stage-bar">
+            <span role="status" id="viewer-status" data-i="stageLabel">Lampe Watcher · prototype en développement</span>
+            <div class="stage-actions">
+              <button type="button" id="replay" class="inspect replay"><span aria-hidden="true">⟲</span> <span data-i="replay">Rejouer le réveil</span></button>
+              <button type="button" id="inspect" class="inspect" aria-pressed="false"><span aria-hidden="true">◈</span> <span data-i="inspect">Inspecter en 3D</span></button>
+            </div>
+          </figcaption>
+          <div class="view-controls" hidden>
+            <button type="button" id="rotate-left" data-i="left" aria-label="Pivoter à gauche">Gauche</button>
+            <button type="button" id="rotate-right" data-i="right" aria-label="Pivoter à droite">Droite</button>
+            <button type="button" id="light" aria-pressed="true" data-i="lightOn">Lumière allumée</button>
+          </div>
+        </figure>
+      </section>
+    </div>
+    <div class="lab-band archive-band" data-ambient>
+      <div class="ambient-field" aria-hidden="true"></div>
+      <section class="dossier wrap" id="watcher" aria-labelledby="dossier-title">
+        <figure class="macro reveal-on-scroll">
+          <img src="./assets/iris.webp" alt="Gros plan du concept sur l’iris violet et les tentacules" data-alt="macroAlt" width="850" height="860" loading="lazy">
+          <figcaption>001 <span></span> <span data-i="detail">DÉTAIL CONCEPTUEL</span></figcaption>
+        </figure>
+        <div class="dossier-copy reveal-on-scroll">
+          <p class="eyebrow" data-i="file">DOSSIER 001</p>
+          <h2 id="dossier-title">The Watcher.</h2>
+          <p class="field-note" data-i="fieldNote">« À l’extinction, l’iris reste la dernière chose qu’on distingue. »</p>
+          <dl class="facts lamp-parts">
+            <div><dt data-i="partSpecimen">La créature</dt><dd data-i="partSpecimenDesc">Un œil violet au milieu de tentacules sombres.</dd></div>
+            <div><dt data-i="partCapsule">La capsule</dt><dd data-i="partCapsuleDesc">Une enveloppe transparente qui laisse voir le spécimen.</dd></div>
+            <div><dt data-i="partBase">Le socle</dt><dd data-i="partBaseDesc">Une lueur violette qui remonte dans la capsule.</dd></div>
+          </dl>
+          <p data-i="dossierBody">Le prototype est en développement. Ses premières photos montreront le rendu de la lampe allumée et éteinte.</p>
+        </div>
+      </section>
+    </div>
+    <div class="lab-band wait-band" data-ambient>
+      <div class="ambient-field" aria-hidden="true"></div>
+      <section class="waitlist wrap" id="waitlist" aria-labelledby="wait-title">
+        <div class="wait-card wait-card-preview">
+          <div>
+            <p class="eyebrow" data-i="joinUpper">LISTE D’ATTENTE</p>
+            <h2 id="wait-title" data-i="earlyTitle">La liste du Watcher ouvre bientôt.</h2>
+            <p data-i="earlyNote">La liste d’attente ouvrira bientôt. Elle servira à partager les premières photos du prototype et à annoncer la première série si elle se confirme.</p>
+          </div>
+        </div>
+      </section>
+    </div>
+    <div class="lab-band spectrum-band" data-ambient>
+      <div class="ambient-field" aria-hidden="true"></div>
+      <section class="collection wrap" id="collection" aria-labelledby="collection-title">
+        <div class="collection-head">
+          <div>
+            <p class="eyebrow" data-i="navCollection">Collection</p>
+            <h2 id="collection-title" data-i="collectionTitle">La lumière donne l’alerte.</h2>
+          </div>
+          <div class="collection-intro">
+            <p data-i="collectionBody">Dans l’univers d’Anomalie Labs, chaque couleur et son symbole signalent une classe de spécimens. Le Watcher ouvre le registre. Un deuxième dossier est en recherche.</p>
+            <div class="light-palette" role="group" aria-labelledby="palette-label" hidden>
+              <span id="palette-label" data-i="palette">Éclairage du labo</span>
+              <button type="button" class="swatch" data-spectrum="violet" aria-pressed="true"><span class="sr-only" data-i="violet">Violet</span></button>
+              <button type="button" class="swatch" data-spectrum="red" aria-pressed="false"><span class="sr-only" data-i="red">Rouge</span></button>
+              <button type="button" class="swatch" data-spectrum="green" aria-pressed="false"><span class="sr-only" data-i="green">Vert</span></button>
+              <button type="button" class="swatch" data-spectrum="blue" aria-pressed="false"><span class="sr-only" data-i="blue">Bleu</span></button>
+            </div>
+          </div>
+        </div>
+        <div class="spectrum">
+          <a class="class-card strange" href="#watcher">
+            <span class="class-art" aria-hidden="true"><span class="signal-symbol">?</span></span>
+            <div class="class-copy"><span class="class-color" data-i="violet">Violet</span><h3 data-i="strange">Étrange</h3><span data-i="watcherLink">Ouvrir le dossier du Watcher</span></div>
+          </a>
+          <article class="class-card dangerous">
+            <span class="class-art" aria-hidden="true"><span class="signal-symbol">!</span></span>
+            <div class="class-copy"><span class="class-color" data-i="red">Rouge</span><h3 data-i="dangerous">Dangereux</h3><span data-i="futureClass">Classe envisagée</span></div>
+          </article>
+          <article class="class-card mutating">
+            <span class="class-art" aria-hidden="true"><span class="signal-symbol helix"><i></i><i></i><i></i></span></span>
+            <div class="class-copy"><span class="class-color" data-i="green">Vert</span><h3 data-i="mutating">En mutation</h3><span data-i="futureClass">Classe envisagée</span></div>
+          </article>
+          <article class="class-card dormant">
+            <span class="class-art" aria-hidden="true"><span class="signal-symbol shut-eye"><i></i><i></i><i></i></span></span>
+            <div class="class-copy"><span class="class-color" data-i="blue">Bleu</span><h3 data-i="dormant">Dormant</h3><span data-i="dormantNote">« Aucun mouvement observé. Réveil possible. »</span></div>
+          </article>
+        </div>
+      </section>
+    </div>
+    <div class="lab-band archive-band" data-ambient>
+      <div class="ambient-field" aria-hidden="true"></div>
+      <article class="pending-dossier wrap" id="dossier-002" aria-labelledby="dossier-002-label dossier-002-title">
+        <div class="pending-art" aria-hidden="true"><span>???</span></div>
+        <div class="pending-copy">
+          <p class="eyebrow"><span class="research-dot"></span><span id="dossier-002-label" data-i="fileTwo">DOSSIER 002</span></p>
+          <h2 id="dossier-002-title" data-i="research">En recherche.</h2>
+          <dl class="facts">
+            <div><dt data-i="specimenName">Spécimen</dt><dd class="redacted"><span aria-hidden="true">???</span><span class="sr-only" data-i="unknown">À déterminer</span></dd></div>
+            <div><dt data-i="class">Classe</dt><dd class="redacted"><span aria-hidden="true">???</span><span class="sr-only" data-i="unknown">À déterminer</span></dd></div>
+            <div><dt data-i="lightLabel">Signature lumineuse</dt><dd class="redacted"><span aria-hidden="true">???</span><span class="sr-only" data-i="unknown">À déterminer</span></dd></div>
+          </dl>
+          <p class="pending-note" data-i="toFollow">À suivre.</p>
+        </div>
+      </article>
+    </div>
+  </main>
+  <footer class="wrap footer">
+    <a class="brand" href="#top" aria-label="Anomalie Labs"><img src="./assets/mark.svg" alt="" width="29" height="29"><span>ANOMALIE<small>LABS</small></span></a>
+    <span data-i="footer">Univers de fiction · Visuels conceptuels</span>
+  </footer>
+</body>
+</html>
