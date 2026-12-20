@@ -3,183 +3,86 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#09080d">
-  <title>Anomalie Labs — Lampes de spécimens</title>
-  <meta name="description" content="Chaque lampe Anomalie Labs renferme une anomalie à collectionner. Découvre The Watcher, le premier spécimen.">
-  <meta property="og:title" content="Anomalie Labs — Lampes de spécimens">
-  <meta property="og:description" content="Une lampe d’ambiance. Un spécimen à l’intérieur. Découvre The Watcher, le premier modèle en développement.">
-  <meta property="og:image" content="https://anomalielabs.com/assets/watcher-bureau.webp">
+  <meta name="theme-color" content="#0a080d">
+  <title>Anomalie Labs — Accessoires sculptés</title>
+  <meta name="description" content="Découvre des accessoires sculptés pour ton setup. Concepts de supports pour casque, manette et téléphone.">
+  <meta property="og:title" content="Anomalie Labs — Accessoires sculptés">
+  <meta property="og:description" content="L’étrange prend corps. Découvre les premiers concepts pour ton setup.">
+  <meta property="og:image" content="https://anomalielabs.com/assets/relic-in-use.webp">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/watcher-bureau.webp" as="image">
-  <link rel="stylesheet" href="./style.css">
-  <script type="module" src="./app.js?v=36ed9a979509"></script>
+  <link rel="preload" href="./assets/relic-in-use.webp" as="image">
+  <link rel="stylesheet" href="./style.css?v=221206eb4842">
+  <script type="module" src="./app.js?v=9ba50f5b494b"></script>
 </head>
 <body>
   <header class="top wrap">
-    <a class="brand" href="#top" aria-label="Anomalie Labs">
-      <img src="./assets/mark.svg" alt="" width="34" height="34">
-      <span>ANOMALIE<small>LABS</small></span>
-    </a>
+    <a class="brand" href="#top" aria-label="Anomalie Labs"><img src="./assets/mark.svg" alt="" width="40" height="40"><span>ANOMALIE<small>LABS</small></span></a>
     <div class="top-actions">
       <a class="nav-collection" href="#collection" data-i="navCollection">Collection</a>
-      <div class="language" role="group" aria-label="Langue / Language">
-        <button type="button" data-lang="fr" aria-pressed="true" lang="fr" aria-label="Français" title="Français"><span class="flag flag-fr" aria-hidden="true"></span>FR</button>
-        <button type="button" data-lang="en" aria-pressed="false" lang="en" aria-label="English" title="English"><span class="flag flag-gb" aria-hidden="true"></span>EN</button>
-      </div>
-      <button type="button" class="motion-control" id="motion" aria-label="Mettre les effets en pause" title="Mettre les effets en pause" hidden><span aria-hidden="true"></span></button>
-      <a class="outline top-join" href="#waitlist" data-i="join">Me prévenir du lancement</a>
+      <div class="language" role="group" aria-label="Langue / Language"><button data-lang="fr" aria-pressed="true" lang="fr">FR</button><button data-lang="en" aria-pressed="false" lang="en">EN</button></div>
+      <button type="button" class="motion-control" id="motion" aria-label="Mettre les effets en pause" hidden><span aria-hidden="true"></span></button>
+      <a class="outline top-join" href="#waitlist" data-i="join">Accès anticipé</a>
     </div>
   </header>
   <main id="top">
-    <div class="lab-band arrival-band" data-ambient>
-      <div class="ambient-field" aria-hidden="true"></div>
-      <div class="field-particles" aria-hidden="true"></div>
-      <section class="hero wrap" aria-labelledby="title">
-        <div class="hero-copy">
-          <p class="eyebrow" data-i="classification">L’ÉTRANGE PREND CORPS</p>
-          <h1 id="title"><span data-i="titleFirst">Une lampe d’ambiance.</span> <strong data-i="titleSecond">Un spécimen à l’intérieur.</strong></h1>
-          <p class="hero-desc" data-i="intro">Chaque lampe Anomalie Labs renferme une anomalie à collectionner. Allume The Watcher, notre premier spécimen, et son œil violet sort de l’ombre.</p>
-          <div class="hero-actions">
-            <a class="primary" href="#waitlist" data-i="join">Me prévenir du lancement</a>
-            <a class="secondary" href="#watcher" data-i="discover">Voir le Watcher</a>
-          </div>
-          <p class="hero-note" data-i="heroNote">Reçois les photos du prototype et une alerte si la première série se confirme. Gratuit, sans commande.</p>
+    <section class="hero lab-band" data-ambient aria-labelledby="title">
+      <div class="hero-ambient" aria-hidden="true"></div><div class="hero-grid" aria-hidden="true"></div>
+      <div class="hero-inner wrap">
+        <div class="hero-copy" data-depth="-0.18">
+          <p class="eyebrow"><span class="dot"></span><span data-i="classification">L’ÉTRANGE PREND CORPS</span></p>
+          <h1 id="title"><span data-i="titleFirst">Ton setup.</span><strong data-i="titleSecond">Une anomalie.</strong></h1>
+          <p class="hero-desc" data-i="intro">Des accessoires sculptés pour ton casque, ta manette et ton téléphone.</p>
+          <div class="hero-actions"><a class="primary" href="#waitlist" data-i="join">Accès anticipé</a><a class="secondary" href="#collection" data-i="discover">Découvrir les concepts ↓</a></div>
+          <p class="hero-note" data-i="heroNote">Inscris-toi pour découvrir les premiers prototypes. Gratuit, sans commande.</p>
         </div>
-        <figure class="specimen" id="specimen">
-          <div class="stage">
-            <div class="stage-grid" aria-hidden="true"></div>
-            <div class="optics" aria-hidden="true"><div class="optics-orbit"></div><div class="optics-orbit orbit-outer"></div></div>
-            <div class="stage-photo">
-              <img class="specimen-image" src="./assets/watcher-bureau.webp" alt="Rendu IA de la lampe Watcher entière sur un bureau, avec une créature dans une capsule éclairée en violet" data-alt="heroAlt" width="1440" height="1080" fetchpriority="high">
-              <img class="specimen-image specimen-shade" src="./assets/watcher-bureau.webp" alt="" width="1440" height="1080">
-            </div>
-            <div class="scan-beam" aria-hidden="true"></div>
-            <div class="viewer" hidden></div>
-            <div class="reticle" aria-hidden="true"></div>
-            <div class="stage-top"><a href="#watcher" data-i="stageSpecimen">001 / THE WATCHER</a><span data-i="concept">RENDU IA DU CONCEPT</span></div>
-          </div>
-          <figcaption class="stage-bar">
-            <span role="status" id="viewer-status" data-i="stageLabel">Lampe Watcher · prototype en développement</span>
-            <div class="stage-actions">
-              <button type="button" id="replay" class="inspect replay"><span aria-hidden="true">⟲</span> <span data-i="replay">Rejouer le réveil</span></button>
-              <button type="button" id="inspect" class="inspect" aria-pressed="false"><span aria-hidden="true">◈</span> <span data-i="inspect">Inspecter en 3D</span></button>
-            </div>
-          </figcaption>
-          <div class="view-controls" hidden>
-            <button type="button" id="rotate-left" data-i="left" aria-label="Pivoter à gauche">Gauche</button>
-            <button type="button" id="rotate-right" data-i="right" aria-label="Pivoter à droite">Droite</button>
-            <button type="button" id="light" aria-pressed="true" data-i="lightOn">Lumière allumée</button>
-          </div>
+        <figure class="hero-figure" data-depth="0.16">
+          <div class="hero-orbit orbit-one" aria-hidden="true"></div><div class="hero-orbit orbit-two" aria-hidden="true"></div>
+          <div class="hero-image" data-tilt><img src="./assets/relic-in-use.webp" alt="Concept IA du support sculpté autour d’un casque et d’une manette" data-alt="heroAlt" width="1312" height="1199" fetchpriority="high"><div class="image-scan" aria-hidden="true"></div></div>
+          <figcaption class="hero-caption"><span data-i="featured">SUPPORT CASQUE + MANETTE</span><span data-i="concept">CONCEPT IA</span></figcaption>
         </figure>
-      </section>
-    </div>
-    <div class="lab-band archive-band" data-ambient>
-      <div class="ambient-field" aria-hidden="true"></div>
-      <section class="dossier wrap" id="watcher" aria-labelledby="dossier-title">
-        <figure class="macro reveal-on-scroll">
-          <img src="./assets/iris.webp" alt="Gros plan du concept sur l’iris violet et les tentacules" data-alt="macroAlt" width="850" height="860" loading="lazy">
-          <figcaption>001 <span></span> <span data-i="detail">DÉTAIL CONCEPTUEL</span></figcaption>
-        </figure>
-        <div class="dossier-copy reveal-on-scroll">
-          <p class="eyebrow" data-i="file">DOSSIER 001</p>
-          <h2 id="dossier-title">The Watcher.</h2>
-          <p class="field-note" data-i="fieldNote">« À l’extinction, l’iris reste la dernière chose qu’on distingue. »</p>
-          <dl class="facts lamp-parts">
-            <div><dt data-i="partSpecimen">La créature</dt><dd data-i="partSpecimenDesc">Un œil violet au milieu de tentacules sombres.</dd></div>
-            <div><dt data-i="partCapsule">La capsule</dt><dd data-i="partCapsuleDesc">Une enveloppe transparente qui laisse voir le spécimen.</dd></div>
-            <div><dt data-i="partBase">Le socle</dt><dd data-i="partBaseDesc">Une lueur violette qui remonte dans la capsule.</dd></div>
-          </dl>
-          <p data-i="dossierBody">Le prototype est en développement. Ses premières photos montreront le rendu de la lampe allumée et éteinte.</p>
+      </div>
+      <a class="scroll-hint" href="#collection"><span aria-hidden="true"></span><span data-i="scroll">Explorer</span></a>
+    </section>
+    <section id="collection" class="collection wrap" aria-labelledby="collection-title">
+      <div class="section-heading"><p class="eyebrow"><span class="dot"></span><span data-i="navCollection">Collection</span></p><h2 id="collection-title" data-i="collectionTitle">Deux anomalies à découvrir.</h2><p data-i="collectionBody">Un univers graphite et violet, imaginé pour transformer les objets de ton quotidien.</p></div>
+      <div class="product-grid">
+        <article class="product-card" data-scroll-card>
+          <div class="product-photo" data-tilt><img src="./assets/relic-empty.webp" alt="Concept IA du support casque et manette à vide" data-alt="emptyAlt" width="1254" height="1254" loading="lazy"><span class="concept-label" data-i="concept">CONCEPT IA</span></div>
+          <div class="product-copy"><div><p class="product-meta" data-i="development">EN DÉVELOPPEMENT</p><h3 data-i="relicTitle">Support casque + manette</h3></div><p data-i="relicBody">Une colonne osseuse, des griffes et un socle sculpté pour donner à ton équipement sa place.</p><a class="secondary choose-product" href="#waitlist" data-product="relic" data-i="interested">Ce concept m’intéresse ↗</a></div>
+        </article>
+        <article class="product-card" data-scroll-card>
+          <div class="product-photo" data-tilt><img src="./assets/phone-claw.webp" alt="Concept IA de griffes sculptées tenant un smartphone" data-alt="phoneAlt" width="1122" height="1402" loading="lazy"><span class="concept-label" data-i="concept">CONCEPT IA</span></div>
+          <div class="product-copy"><div><p class="product-meta" data-i="development">EN DÉVELOPPEMENT</p><h3 data-i="phoneTitle">Support téléphone</h3></div><p data-i="phoneBody">Une main surgie de la roche, des ongles violets et un emplacement pour ton écran.</p><a class="secondary choose-product" href="#waitlist" data-product="phone" data-i="interested">Ce concept m’intéresse ↗</a></div>
+        </article>
+      </div>
+    </section>
+    <section class="inspection" id="inspection" aria-labelledby="inspection-title">
+      <div class="inspection-scene">
+        <div class="inspection-grid" aria-hidden="true"></div><div class="inspection-glow" aria-hidden="true"></div>
+        <div class="inspection-inner wrap">
+          <div class="inspection-text"><p class="eyebrow"><span class="dot"></span><span data-i="inspectionLabel">INSPECTION 3D</span></p><h2 id="inspection-title" data-i="inspectionTitle">Sous tous les angles.</h2><p data-i="inspectionBody">Explore les sculptures numériques de recherche. Les détails et les proportions évolueront avant fabrication.</p><div class="model-switch" role="group" aria-label="Modèle 3D / 3D model"><button data-model="relic" aria-pressed="true" data-i="relicShort">Double support</button><button data-model="phone" aria-pressed="false" data-i="phoneShort">Téléphone</button></div><div class="model-controls" hidden><button id="rotate-left" type="button" aria-label="Pivoter à gauche" >←</button><button id="rotate-right" type="button" aria-label="Pivoter à droite">→</button></div><p class="model-status" role="status" id="model-status"></p><p class="hero-note" data-i="modelNote">Maillages de concept IA · rendu 3D simplifié</p></div>
+          <div class="model-stage"><div class="model-orbit" aria-hidden="true"></div><img id="model-fallback" src="./assets/relic-empty.webp" alt="" loading="lazy"><div id="model-canvas" aria-hidden="true"></div><div class="model-readout" aria-hidden="true"><span>ANOMALIE LABS</span><span>3D / 360°</span></div></div>
         </div>
-      </section>
-    </div>
-    <div class="lab-band wait-band" data-ambient>
-      <div class="ambient-field" aria-hidden="true"></div>
-      <section class="waitlist wrap" id="waitlist" aria-labelledby="wait-title">
-        <div class="wait-card">
-          <div>
-            <p class="eyebrow" data-i="joinUpper">LISTE D’ATTENTE</p>
-            <h2 id="wait-title" data-i="waitTitle">Suis la fabrication du Watcher.</h2>
-            <p data-i="waitBody">Tu recevras les premières photos du prototype quand il sera prêt. Si la première série se confirme, on te le dira par e-mail.</p>
-          </div>
-          <form id="signup" action="https://formspree.io/f/xdezkznw" method="post" data-provider="formspree">
-            <label for="email" data-i="email">Adresse e-mail</label>
-            <input id="email" name="email" type="email" autocomplete="email" placeholder="toi@exemple.fr" maxlength="254" required>
-            <div class="trap" aria-hidden="true"><label for="company">Company</label><input id="company" name="_gotcha" tabindex="-1" autocomplete="off"></div>
-            <label class="consent"><input type="checkbox" name="consent" value="watcher-email-v1" required><span data-i="consent">J’accepte de recevoir par e-mail les nouvelles du Watcher.</span></label>
-            <button class="primary" type="submit" data-i="submit">M’inscrire à la liste d’attente</button>
-            <p id="form-status" role="status" aria-live="polite"></p>
-            <p class="form-note"><span data-i="noOrder">Inscription gratuite, sans commande.</span> <button type="button" class="text-button" id="privacy-open" data-i="privacy">Confidentialité</button></p>
-          </form>
-        </div>
-      </section>
-    </div>
-    <div class="lab-band spectrum-band" data-ambient>
-      <div class="ambient-field" aria-hidden="true"></div>
-      <section class="collection wrap" id="collection" aria-labelledby="collection-title">
-        <div class="collection-head">
-          <div>
-            <p class="eyebrow" data-i="navCollection">Collection</p>
-            <h2 id="collection-title" data-i="collectionTitle">La lumière donne l’alerte.</h2>
-          </div>
-          <div class="collection-intro">
-            <p data-i="collectionBody">Dans l’univers d’Anomalie Labs, chaque couleur et son symbole signalent une classe de spécimens. Le Watcher ouvre le registre. Un deuxième dossier est en recherche.</p>
-            <div class="light-palette" role="group" aria-labelledby="palette-label" hidden>
-              <span id="palette-label" data-i="palette">Éclairage du labo</span>
-              <button type="button" class="swatch" data-spectrum="violet" aria-pressed="true"><span class="sr-only" data-i="violet">Violet</span></button>
-              <button type="button" class="swatch" data-spectrum="red" aria-pressed="false"><span class="sr-only" data-i="red">Rouge</span></button>
-              <button type="button" class="swatch" data-spectrum="green" aria-pressed="false"><span class="sr-only" data-i="green">Vert</span></button>
-              <button type="button" class="swatch" data-spectrum="blue" aria-pressed="false"><span class="sr-only" data-i="blue">Bleu</span></button>
-            </div>
-          </div>
-        </div>
-        <div class="spectrum">
-          <a class="class-card strange" href="#watcher">
-            <span class="class-art" aria-hidden="true"><span class="signal-symbol">?</span></span>
-            <div class="class-copy"><span class="class-color" data-i="violet">Violet</span><h3 data-i="strange">Étrange</h3><span data-i="watcherLink">Ouvrir le dossier du Watcher</span></div>
-          </a>
-          <article class="class-card dangerous">
-            <span class="class-art" aria-hidden="true"><span class="signal-symbol">!</span></span>
-            <div class="class-copy"><span class="class-color" data-i="red">Rouge</span><h3 data-i="dangerous">Dangereux</h3><span data-i="futureClass">Classe envisagée</span></div>
-          </article>
-          <article class="class-card mutating">
-            <span class="class-art" aria-hidden="true"><span class="signal-symbol helix"><i></i><i></i><i></i></span></span>
-            <div class="class-copy"><span class="class-color" data-i="green">Vert</span><h3 data-i="mutating">En mutation</h3><span data-i="futureClass">Classe envisagée</span></div>
-          </article>
-          <article class="class-card dormant">
-            <span class="class-art" aria-hidden="true"><span class="signal-symbol shut-eye"><i></i><i></i><i></i></span></span>
-            <div class="class-copy"><span class="class-color" data-i="blue">Bleu</span><h3 data-i="dormant">Dormant</h3><span data-i="dormantNote">« Aucun mouvement observé. Réveil possible. »</span></div>
-          </article>
-        </div>
-      </section>
-    </div>
-    <div class="lab-band archive-band" data-ambient>
-      <div class="ambient-field" aria-hidden="true"></div>
-      <article class="pending-dossier wrap" id="dossier-002" aria-labelledby="dossier-002-label dossier-002-title">
-        <div class="pending-art" aria-hidden="true"><span>???</span></div>
-        <div class="pending-copy">
-          <p class="eyebrow"><span class="research-dot"></span><span id="dossier-002-label" data-i="fileTwo">DOSSIER 002</span></p>
-          <h2 id="dossier-002-title" data-i="research">En recherche.</h2>
-          <dl class="facts">
-            <div><dt data-i="specimenName">Spécimen</dt><dd class="redacted"><span aria-hidden="true">???</span><span class="sr-only" data-i="unknown">À déterminer</span></dd></div>
-            <div><dt data-i="class">Classe</dt><dd class="redacted"><span aria-hidden="true">???</span><span class="sr-only" data-i="unknown">À déterminer</span></dd></div>
-            <div><dt data-i="lightLabel">Signature lumineuse</dt><dd class="redacted"><span aria-hidden="true">???</span><span class="sr-only" data-i="unknown">À déterminer</span></dd></div>
-          </dl>
-          <p class="pending-note" data-i="toFollow">À suivre.</p>
-        </div>
-      </article>
-    </div>
+      </div>
+    </section>
+    <section class="archive wrap" id="watcher" aria-labelledby="watcher-title">
+      <figure class="archive-photo" data-scroll-card><img src="./assets/watcher-portal.webp" alt="Concept IA du Watcher devant un portail lumineux violet" data-alt="watcherAlt" width="1312" height="1199" loading="lazy"><figcaption data-i="concept">CONCEPT IA</figcaption></figure>
+      <div class="archive-copy" data-depth="-0.10"><p class="eyebrow"><span class="dot"></span><span data-i="archiveLabel">LES ARCHIVES DU LABO</span></p><h2 id="watcher-title">The Watcher.</h2><p data-i="archiveBody">Le premier spécimen d’Anomalie Labs revient sous la forme d’un portail lumineux. Une piste de lampe encore à l’étude.</p></div>
+    </section>
+    <section id="waitlist" class="wait-band" aria-labelledby="wait-title">
+      <div class="wait-card wrap">
+        <div><p class="eyebrow"><span class="dot"></span><span data-i="joinUpper">LISTE D’ATTENTE</span></p><h2 id="wait-title" data-i="waitTitle">La prochaine anomalie commence ici.</h2><p data-i="waitBody">Reçois les premières photos des prototypes et une alerte si la collection se confirme.</p></div>
+        <form id="signup" action="https://formspree.io/f/xdezkznw" method="post" data-provider="formspree">
+          <label for="email" data-i="email">Adresse e-mail</label><input id="email" name="email" type="email" autocomplete="email" placeholder="toi@exemple.fr" maxlength="254" required>
+          <label for="interest" data-i="interest">Quel concept veux-tu voir sortir en premier ? (facultatif)</label><select id="interest" name="interest"><option value="" data-i="noPreference">Sans préférence</option><option value="relic" data-i="relicTitle">Support casque + manette</option><option value="phone" data-i="phoneTitle">Support téléphone</option></select>
+          <div class="trap" aria-hidden="true"><label for="company">Company</label><input id="company" name="_gotcha" tabindex="-1" autocomplete="off"></div>
+          <label class="consent"><input type="checkbox" name="consent" value="collection-email-v1" required><span data-i="consent">J’accepte de recevoir par e-mail les nouvelles de la collection Anomalie Labs.</span></label>
+          <button class="primary" type="submit" data-i="submit">M’inscrire à la liste d’attente</button><p id="form-status" role="status" aria-live="polite"></p><p class="form-note"><span data-i="noOrder">Inscription gratuite, sans commande.</span> <button type="button" class="text-button" id="privacy-open" data-i="privacy">Confidentialité</button></p>
+        </form>
+      </div>
+    </section>
   </main>
-  <footer class="wrap footer">
-    <a class="brand" href="#top" aria-label="Anomalie Labs"><img src="./assets/mark.svg" alt="" width="29" height="29"><span>ANOMALIE<small>LABS</small></span></a>
-    <span data-i="footer">Univers de fiction · Visuels conceptuels</span>
-  </footer>
-  <dialog id="privacy" data-controller="Alexandre Berrel" data-contact="dev@alexbuild.fr">
-    <form method="dialog"><button class="outline" type="submit" data-i="close">Fermer</button></form>
-    <h2 data-i="privacy">Confidentialité</h2>
-    <p data-i="privacyExternal">Avec ton accord, Anomalie Labs utilise ton adresse e-mail et la langue choisie pour te donner des nouvelles du Watcher pendant la campagne de liste d’attente. Formspree traite le formulaire. Tu peux te désinscrire à tout moment en écrivant au contact indiqué ci-dessous.</p>
-    <p id="privacy-rights" data-i="privacyRights" hidden>Tu peux utiliser le contact ci-dessous pour demander l’accès à tes données, leur rectification, leur effacement ou exercer tes autres droits. Tu peux aussi adresser une réclamation à la CNIL.</p>
-    <p id="privacy-contact" hidden></p>
-  </dialog>
+  <footer class="wrap footer"><a class="brand" href="#top" aria-label="Anomalie Labs"><img src="./assets/mark.svg" alt="" width="29" height="29"><span>ANOMALIE<small>LABS</small></span></a><span data-i="footer">Univers de fiction · Visuels générés par IA</span></footer>
+  <dialog id="privacy" data-controller="Alexandre Berrel" data-contact="dev@alexbuild.fr"><form method="dialog"><button class="outline" type="submit" data-i="close">Fermer</button></form><h2 data-i="privacy">Confidentialité</h2><p data-i="privacyExternal">Avec ton accord, Anomalie Labs utilise ton adresse e-mail et la langue choisie pour te donner des nouvelles de la collection et mesurer l’intérêt pour nos concepts, avec ton éventuel choix. Formspree traite le formulaire. Tu peux te désinscrire à tout moment en écrivant au contact indiqué ci-dessous.</p><p id="privacy-rights" data-i="privacyRights" hidden>Tu peux utiliser le contact ci-dessous pour demander l’accès à tes données, leur rectification, leur effacement ou exercer tes autres droits. Tu peux aussi adresser une réclamation à la CNIL.</p><p id="privacy-contact" hidden></p></dialog>
 </body>
 </html>

@@ -1,384 +1,145 @@
-const english = {
-  join: 'Notify me if it launches',
-  navCollection: 'Collection',
-  classification: 'THE STRANGE TAKES SHAPE',
-  titleFirst: 'An ambient lamp.',
-  titleSecond: 'A specimen inside.',
-  intro: 'Every Anomalie Labs lamp contains a collectible anomaly. Switch on The Watcher, our first specimen, and its violet eye emerges from the dark.',
-  discover: 'Meet The Watcher',
-  heroNote: 'Get prototype photos and an alert if the first batch goes ahead. Free to join. No order required.',
-  stageSpecimen: '001 / THE WATCHER',
-  concept: 'AI CONCEPT RENDER',
-  stageLabel: 'The Watcher lamp · prototype in development',
-  replay: 'Replay the reveal',
-  inspect: 'Inspect in 3D',
-  left: 'Left',
-  right: 'Right',
-  lightOn: 'Light on',
-  detail: 'CONCEPT DETAIL',
-  collectionTitle: 'The light is a warning.',
-  collectionBody: 'In the world of Anomalie Labs, each colour and symbol signals a specimen class. The Watcher opens the archive. A second case file is under investigation.',
-  palette: 'Lab lighting',
-  watcherLink: 'Open The Watcher case file',
-  red: 'Red',
-  dangerous: 'Dangerous',
-  green: 'Green',
-  mutating: 'Mutating',
-  blue: 'Blue',
-  dormant: 'Dormant',
-  dormantNote: '“No movement observed. May awaken.”',
-  futureClass: 'Proposed class',
-  file: 'CASE FILE 001',
-  fileTwo: 'CASE FILE 002',
-  research: 'Under investigation.',
-  specimenName: 'Specimen',
-  unknown: 'To be determined',
-  toFollow: 'To be continued.',
-  fieldNote: '“When the lights go out, the iris is the last thing you can make out.”',
-  partSpecimen: 'The creature',
-  partSpecimenDesc: 'A violet eye surrounded by dark tentacles.',
-  partCapsule: 'The capsule',
-  partCapsuleDesc: 'A clear enclosure that keeps the specimen in view.',
-  partBase: 'The base',
-  partBaseDesc: 'A violet glow rising through the capsule.',
-  dossierBody: 'The prototype is in development. Its first photos will show how the lamp looks switched on and off.',
-  class: 'Class',
-  strange: 'Strange',
-  lightLabel: 'Light signature',
-  violet: 'Violet',
-  joinUpper: 'WAITLIST',
-  waitTitle: 'Follow the making of The Watcher.',
-  waitBody: 'You’ll get the first photos when the prototype is ready. If the first batch goes ahead, we’ll let you know by email.',
-  email: 'Email address',
-  consent: 'I agree to receive email updates about The Watcher.',
-  submit: 'Join the waitlist',
-  noOrder: 'Free to join. No order required.',
-  earlyLink: 'Waitlist opening soon',
-  earlyNote: 'The waitlist will open soon to share the first prototype photos and announce the first batch if it goes ahead.',
-  earlyTitle: 'The Watcher waitlist opens soon.',
-  privacy: 'Privacy',
-  footer: 'Fictional universe · Concept art',
-  close: 'Close',
-  privacyText: 'With your consent, we use your email address and chosen language to share Watcher updates during the waitlist campaign. Access is limited to the people managing the waitlist and its hosting providers. You can leave at any time using the personal link shown after signing up.',
-  privacyExternal: 'With your consent, Anomalie Labs uses your email address and chosen language to share Watcher updates during the waitlist campaign. Formspree processes the form. You can unsubscribe at any time by emailing the contact below.',
-  privacyRights: 'Use the contact below to request access, correction or deletion, or to exercise your other rights. You can also lodge a complaint with the French data protection authority (CNIL).',
-  heroAlt: 'AI render of the complete Watcher lamp on a desk, with a creature inside a violet-lit capsule',
-  macroAlt: 'Concept art close-up of the violet iris and tentacles'
+const en = {
+  navCollection:'Collection', join:'Join the waitlist', classification:'THE STRANGE TAKES SHAPE', titleFirst:'Your setup.', titleSecond:'An anomaly.', intro:'Sculpted accessories for your headset, controller and phone.', discover:'Discover the concepts ↓', heroNote:'Sign up to discover the first prototypes. Free to join. No order required.', featured:'HEADSET + CONTROLLER STAND', concept:'AI CONCEPT', scroll:'Explore', collectionTitle:'Two anomalies to discover.', collectionBody:'A graphite and violet universe, imagined to transform your everyday objects.', development:'IN DEVELOPMENT', relicTitle:'Headset + controller stand', phoneTitle:'Phone stand', relicBody:'A bone-like column, claws and sculpted base to give your gear its place.', phoneBody:'A hand rising from rock, violet claws and a place for your screen.', interested:'I’m interested in this concept ↗', inspectionLabel:'3D INSPECTION', inspectionTitle:'From every angle.', inspectionBody:'Explore the digital research sculptures. Details and proportions will evolve before production.', relicShort:'Dual stand', phoneShort:'Phone', modelNote:'AI concept meshes · simplified 3D rendering', archiveLabel:'THE LAB ARCHIVES', archiveBody:'The first Anomalie Labs specimen returns as a luminous portal. A lamp concept still under investigation.', joinUpper:'WAITLIST', waitTitle:'The next anomaly starts here.', waitBody:'Get the first prototype photos and an alert if the collection goes ahead.', email:'Email address', interest:'Which concept would you like to see released first? (optional)', noPreference:'No preference', consent:'I agree to receive email updates about the Anomalie Labs collection.', submit:'Join the waitlist', noOrder:'Free to join. No order required.', privacy:'Privacy', footer:'Fictional universe · AI-generated visuals', close:'Close', privacyText:'With your consent, we use your email, language and optional concept preference to share collection updates and measure interest. Access is limited to the people managing the waitlist and its hosting providers. You can leave at any time using the personal link shown after signing up.', privacyExternal:'With your consent, Anomalie Labs uses your email, language and optional concept preference to share collection updates and measure interest. Formspree processes the form. You can leave at any time by contacting the address below.', privacyRights:'Use the contact below to request access, correction or deletion, or to exercise your other rights. You can also lodge a complaint with the French data protection authority (CNIL).', heroAlt:'AI concept render of a sculpted headset and controller stand in use', emptyAlt:'AI concept render of the empty headset and controller stand', phoneAlt:'AI concept of sculpted claws holding a smartphone', watcherAlt:'AI concept render of The Watcher in front of a glowing violet portal', earlyLink:'Waitlist opening soon', earlyNote:'The waitlist will open soon to share the first prototype photos.', earlyTitle:'The waitlist opens soon.'
 };
-const textNodes = [...document.querySelectorAll('[data-i],[data-alt]')];
-const french = Object.fromEntries(textNodes.map(node => node.dataset.i ?
-  [node.dataset.i, node.textContent] : [node.dataset.alt, node.alt]));
-const labels = {
-  fr: {
-    pending: 'Inscription en cours…', success: 'Tu es sur la liste du Watcher.', error: 'Le formulaire est momentanément indisponible. Réessaie dans un instant.',
-    invalid: 'Vérifie ton adresse e-mail et coche la case pour t’inscrire.', leave: 'Lien de retrait à conserver',
-    loading: 'Ouverture de la vue 3D…', opened: 'Glisse pour faire pivoter le modèle.', failed: 'Vue 3D indisponible sur cet appareil.',
-    back: 'Revenir au visuel', lightOff: 'Lumière éteinte', left: 'Pivoter à gauche', right: 'Pivoter à droite',
-    scan: 'Balayage de la capsule…',
-    pauseEffects: 'Mettre les effets en pause', resumeEffects: 'Reprendre les effets',
-    removed: 'Ton inscription a été retirée.', confirm: 'Retirer mon inscription', contact: 'Responsable et contact'
-  },
-  en: {
-    pending: 'Signing up…', success: 'You’re on The Watcher waitlist.', error: 'The form is temporarily unavailable. Please try again in a moment.',
-    invalid: 'Check your email address and tick the box to sign up.', leave: 'Save your removal link',
-    loading: 'Opening the 3D view…', opened: 'Drag to rotate the model.', failed: 'The 3D view is unavailable on this device.',
-    back: 'Back to the render', lightOff: 'Light off', left: 'Rotate left', right: 'Rotate right',
-    scan: 'Scanning the capsule…',
-    pauseEffects: 'Pause motion effects', resumeEffects: 'Resume motion effects',
-    removed: 'You’ve been removed from the waitlist.', confirm: 'Remove me from the waitlist', contact: 'Data controller and contact'
-  }
+const nodes = [...document.querySelectorAll('[data-i],[data-alt]')];
+const fr = Object.fromEntries(nodes.map(el => el.dataset.i ? [el.dataset.i, el.textContent] : [el.dataset.alt, el.alt]));
+const messages = {
+  fr:{ pending:'Inscription en cours…', success:'Tu es sur la liste Anomalie Labs.', error:'Le formulaire est momentanément indisponible. Réessaie dans un instant.', invalid:'Vérifie ton adresse e-mail et coche la case pour t’inscrire.', leave:'Lien de retrait à conserver', removed:'Ton inscription a été retirée.', confirm:'Retirer mon inscription', contact:'Responsable et contact', pause:'Mettre les effets en pause', resume:'Reprendre les effets', loading:'Chargement du concept 3D…', ready:'Glisse pour faire pivoter le modèle.', failed:'Vue 3D indisponible sur cet appareil.', left:'Pivoter à gauche', right:'Pivoter à droite' },
+  en:{ pending:'Signing up…', success:'You’re on the Anomalie Labs waitlist.', error:'The form is temporarily unavailable. Please try again in a moment.', invalid:'Check your email address and tick the box to sign up.', leave:'Save your removal link', removed:'You’ve been removed from the waitlist.', confirm:'Remove me from the waitlist', contact:'Data controller and contact', pause:'Pause motion effects', resume:'Resume motion effects', loading:'Loading the 3D concept…', ready:'Drag to rotate the model.', failed:'The 3D view is unavailable on this device.', left:'Rotate left', right:'Rotate right' }
 };
-
 const form = document.querySelector('#signup');
 const usesFormspree = form?.dataset.provider === 'formspree';
 const status = document.querySelector('#form-status');
-const button = form?.querySelector('button[type="submit"]');
-const email = form?.querySelector('#email');
-const languageButtons = document.querySelectorAll('[data-lang]');
-const inspect = document.querySelector('#inspect');
-const replay = document.querySelector('#replay');
-const motion = document.querySelector('#motion');
-const stage = document.querySelector('.stage');
-const scene = document.querySelector('.viewer');
-const photo = document.querySelector('.stage-photo');
-const poster = photo.querySelector('img');
-const beam = document.querySelector('.scan-beam');
-const controls = document.querySelector('.view-controls');
-const viewerStatus = document.querySelector('#viewer-status');
-const inspectLabel = inspect.querySelector('[data-i]');
-const light = document.querySelector('#light');
-const left = document.querySelector('#rotate-left');
-const right = document.querySelector('#rotate-right');
+const submit = form?.querySelector('[type=submit]');
+const email = form?.elements.email;
+const interest = form?.elements.interest;
 const privacy = document.querySelector('#privacy');
 const contact = document.querySelector('#privacy-contact');
 const privacyRights = document.querySelector('#privacy-rights');
+const motion = document.querySelector('#motion');
+const modelStatus = document.querySelector('#model-status');
+const modelControls = document.querySelector('.model-controls');
+const modelButtons = [...document.querySelectorAll('[data-model]')];
+const inspection = document.querySelector('.inspection');
+const modelCanvas = document.querySelector('#model-canvas');
+const modelFallback = document.querySelector('#model-fallback');
 const params = new URLSearchParams(location.search);
 const removalToken = usesFormspree ? null : new URLSearchParams(location.hash.slice(1)).get('remove');
-let stored;
-try { stored = localStorage.getItem('anomalie-language'); } catch {}
-let lang = ['fr', 'en'].includes(params.get('lang')) ? params.get('lang') : stored;
-if (!['fr', 'en'].includes(lang)) lang = /^fr\b/i.test(navigator.language) ? 'fr' : 'en';
-let formState = '';
-let removalLink = '';
-let viewerState = 'photo';
-let viewer;
-let lit = true;
-let legal;
-const t = key => (lang === 'fr' ? french : english)[key];
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-let pauseRequested = false;
-try { pauseRequested = localStorage.getItem('anomalie-pause-effects') === 'true'; } catch {}
+const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
+let stored, pauseRequested = false;
+try { stored = localStorage.getItem('anomalie-language'); pauseRequested = localStorage.getItem('anomalie-pause-effects') === 'true'; } catch {}
+let lang = ['fr','en'].includes(params.get('lang')) ? params.get('lang') : stored;
+if (!['fr','en'].includes(lang)) lang = /^fr\b/i.test(navigator.language) ? 'fr' : 'en';
+let formState = '', removalLink = '', legal, view, modelState = '', selectedModel = 'relic';
+let modelRequest = 0;
+const t = key => messages[lang][key];
 const effectsPaused = () => pauseRequested || reducedMotion.matches;
-
-function renderFormStatus() {
+function renderStatus() {
   if (!status) return;
   status.replaceChildren();
   if (!formState) return;
-  status.append(labels[lang][formState]);
-  if (removalLink) {
-    const link = document.createElement('a');
-    link.href = removalLink;
-    link.textContent = labels[lang].leave;
-    status.append(' ', link);
-  }
+  status.append(t(formState));
+  if (removalLink) { const link = document.createElement('a'); link.href = removalLink; link.textContent = t('leave'); status.append(' ',link); }
 }
-
-function renderViewer() {
-  viewerStatus.textContent = viewerState === 'photo' ? t('stageLabel') : labels[lang][viewerState];
-  inspectLabel.textContent = viewerState === 'opened' ? labels[lang].back : t('inspect');
-  light.textContent = lit ? t('lightOn') : labels[lang].lightOff;
-  left.setAttribute('aria-label', labels[lang].left);
-  right.setAttribute('aria-label', labels[lang].right);
-}
-
 function renderLegal() {
   if (!contact) return;
   contact.hidden = !legal?.controller || !legal?.contact;
   privacyRights.hidden = contact.hidden;
   if (contact.hidden) return;
-  const link = document.createElement('a');
-  link.href = 'mailto:' + legal.contact;
-  link.textContent = legal.contact;
-  contact.replaceChildren(labels[lang].contact + ' — ' + legal.controller + '. ', link);
+  const link = document.createElement('a'); link.href = 'mailto:' + legal.contact; link.textContent = legal.contact;
+  contact.replaceChildren(t('contact') + ' — ' + legal.controller + '. ', link);
 }
-
 function renderLanguage() {
   document.documentElement.lang = lang;
-  document.title = lang === 'fr' ? 'Anomalie Labs — Lampes de spécimens' : 'Anomalie Labs — Specimen Lamps';
-  for (const node of textNodes) {
-    if (node.dataset.alt) node.alt = t(node.dataset.alt);
-    else node.textContent = t(node.dataset.i);
-  }
-  for (const item of languageButtons) item.setAttribute('aria-pressed', String(item.dataset.lang === lang));
+  document.title = lang === 'fr' ? 'Anomalie Labs — Accessoires sculptés' : 'Anomalie Labs — Sculpted Accessories';
+  for (const node of nodes) { const value = (lang === 'fr' ? fr : en)[node.dataset.i || node.dataset.alt]; if (value === undefined) continue; if (node.dataset.alt) node.alt = value; else node.textContent = value; }
+  for (const item of document.querySelectorAll('[data-lang]')) item.setAttribute('aria-pressed',String(item.dataset.lang === lang));
   if (email) email.placeholder = lang === 'fr' ? 'toi@exemple.fr' : 'you@example.com';
-  if (form && removalToken) button.textContent = labels[lang].confirm;
-  renderViewer();
-  renderFormStatus();
-  renderLegal();
-  renderMotion();
+  if (form && removalToken) submit.textContent = t('confirm');
+  document.querySelector('#rotate-left').setAttribute('aria-label',t('left'));
+  document.querySelector('#rotate-right').setAttribute('aria-label',t('right'));
+  renderStatus(); renderLegal(); renderMotion(); renderModelStatus();
 }
-
-for (const item of languageButtons) item.addEventListener('click', () => {
-  lang = item.dataset.lang;
-  try { localStorage.setItem('anomalie-language', lang); } catch {}
-  if (params.has('lang')) {
-    params.set('lang', lang);
-    history.replaceState(null, '', location.pathname + '?' + params + location.hash);
-  }
-  renderLanguage();
-});
-
-function showPoster() {
-  scene.hidden = controls.hidden = true;
-  photo.hidden = false;
-  stage.classList.remove('is-viewing');
-  inspect.setAttribute('aria-pressed', 'false');
-  viewerState = 'photo';
-  renderViewer();
-}
-
-function stopScan() {
-  stage.classList.remove('is-scanning');
-  if (viewerState === 'scan') {
-    viewerState = 'photo';
-    renderViewer();
-  }
-}
-
-function resetStageTilt() {
-  for (const property of ['--tilt-x', '--tilt-y', '--light-x', '--light-y']) stage.style.removeProperty(property);
-}
-
+for (const item of document.querySelectorAll('[data-lang]')) item.addEventListener('click',() => { lang = item.dataset.lang; try { localStorage.setItem('anomalie-language',lang); } catch {} if (params.has('lang')) { params.set('lang',lang); history.replaceState(null,'',location.pathname+'?'+params+location.hash); } renderLanguage(); });
 function renderMotion() {
-  const paused = effectsPaused();
-  document.documentElement.classList.toggle('effects-paused', paused);
-  motion.hidden = reducedMotion.matches;
-  const label = paused ? labels[lang].resumeEffects : labels[lang].pauseEffects;
-  motion.setAttribute('aria-label', label);
-  motion.title = label;
-  replay.disabled = paused;
-  if (paused) {
-    stopScan();
-    resetStageTilt();
+  const paused = effectsPaused(); document.documentElement.classList.toggle('effects-paused',paused);
+  motion.hidden = reducedMotion.matches; motion.setAttribute('aria-label',t(paused?'resume':'pause')); motion.title = t(paused?'resume':'pause');
+  if (paused) for (const el of document.querySelectorAll('[data-tilt]')) { el.style.removeProperty('--tilt-x'); el.style.removeProperty('--tilt-y'); }
+  view?.setPaused(paused); scheduleScroll();
+}
+motion.addEventListener('click',() => { pauseRequested = !pauseRequested; try { localStorage.setItem('anomalie-pause-effects',String(pauseRequested)); } catch {} renderMotion(); });
+reducedMotion.addEventListener('change',renderMotion);
+const depths = [...document.querySelectorAll('[data-depth]')];
+const cards = [...document.querySelectorAll('[data-scroll-card]')];
+const hero = document.querySelector('.hero');
+let frame;
+function scheduleScroll() { if (!frame) frame = requestAnimationFrame(updateScroll); }
+function updateScroll() {
+  frame = undefined;
+  if (effectsPaused()) return;
+  const height = innerHeight;
+  for (const element of depths) {
+    const area = element.getBoundingClientRect();
+    const previous = parseFloat(element.style.getPropertyValue('--depth')) || 0;
+    const factor = innerWidth <= 700 ? .32 : 1;
+    const offset = Math.max(-80,Math.min(80,(height*.5 - area.top + previous - area.height*.5) * Number(element.dataset.depth))) * factor;
+    element.style.setProperty('--depth',offset+'px');
   }
-}
-
-function playScan() {
-  if (effectsPaused() || viewerState === 'loading') return;
-  showPoster();
-  stopScan();
-  // Restart the same CSS timeline when the visitor replays the reveal.
-  void beam.offsetWidth;
-  viewerState = 'scan';
-  stage.classList.add('is-scanning');
-  renderViewer();
-}
-
-beam.addEventListener('animationend', stopScan);
-replay.addEventListener('click', () => {
-  playScan();
-  if (stage.getBoundingClientRect().top < 0) stage.scrollIntoView({ block: 'center' });
-});
-motion.addEventListener('click', () => {
-  pauseRequested = !pauseRequested;
-  try { localStorage.setItem('anomalie-pause-effects', String(pauseRequested)); } catch {}
-  renderMotion();
-});
-reducedMotion.addEventListener('change', renderMotion);
-const palette = document.querySelector('.light-palette');
-const spectrum = palette.closest('.spectrum-band');
-const swatches = palette.querySelectorAll('[data-spectrum]');
-for (const swatch of swatches) {
-  swatch.addEventListener('click', () => {
-    spectrum.dataset.colour = swatch.dataset.spectrum;
-    for (const item of swatches) item.setAttribute('aria-pressed', String(item === swatch));
-  });
-}
-palette.hidden = false;
-const ambientSections = document.querySelectorAll('[data-ambient]');
-if ('IntersectionObserver' in window) {
-  const ambientObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) entry.target.classList.toggle('in-view', entry.isIntersecting);
-  });
-  ambientSections.forEach(section => ambientObserver.observe(section));
-  const revealObserver = new IntersectionObserver(entries => {
-    for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      revealObserver.unobserve(entry.target);
-      if (entry.target === stage) {
-        poster.decode().then(() => { if (viewerState === 'photo') playScan(); }).catch(() => {});
-      } else {
-        entry.target.classList.add('entered');
-      }
-    }
-  }, { threshold: .42 });
-  revealObserver.observe(stage);
-  document.querySelectorAll('.reveal-on-scroll').forEach(element => revealObserver.observe(element));
-} else {
-  ambientSections.forEach(section => section.classList.add('in-view'));
-}
-
-if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
-  stage.addEventListener('pointermove', event => {
-    if (effectsPaused() || viewerState === 'opened') return;
-    const box = stage.getBoundingClientRect();
-    const x = (event.clientX - box.left) / box.width;
-    const y = (event.clientY - box.top) / box.height;
-    stage.style.setProperty('--tilt-x', (x - .5) * 12 + 'deg');
-    stage.style.setProperty('--tilt-y', (.5 - y) * 8 + 'deg');
-    stage.style.setProperty('--light-x', x * 100 + '%');
-    stage.style.setProperty('--light-y', (38 + y * 48) + '%');
-  });
-  stage.addEventListener('pointerleave', resetStageTilt);
-}
-
-inspect.addEventListener('click', async () => {
-  if (viewerState === 'opened') {
-    showPoster();
-    return;
+  for (const element of cards) {
+    const area = element.getBoundingClientRect();
+    const entry = Math.max(0,Math.min(1,(area.top-height*.62)/(height*.48)));
+    element.style.setProperty('--card-y',entry*38+'px'); element.style.setProperty('--card-r',entry*12+'deg');
   }
-  stopScan();
-  viewerState = 'loading';
-  inspect.disabled = true;
-  renderViewer();
+  const heroProgress = Math.max(0, Math.min(1, scrollY / hero.offsetHeight));
+  hero.style.setProperty('--orbit',heroProgress*150+'deg');
+  hero.style.setProperty('--hero-rotate',heroProgress*-9+'deg');
+  hero.style.setProperty('--hero-scale',1-heroProgress*.07);
+  const area = inspection.getBoundingClientRect();
+  const progress = Math.max(0,Math.min(1,-area.top/Math.max(1,area.height-height)));
+  inspection.style.setProperty('--orbit',progress*330+'deg'); inspection.style.setProperty('--glow',1+progress*.18);
+  if (area.bottom > 0 && area.top < height) view?.setScroll(progress);
+}
+addEventListener('scroll',scheduleScroll,{passive:true}); addEventListener('resize',scheduleScroll);
+if (matchMedia('(hover: hover) and (pointer: fine)').matches) for (const element of document.querySelectorAll('[data-tilt]')) {
+  element.addEventListener('pointermove',event => { if (effectsPaused()) return; const rect = element.getBoundingClientRect(); element.style.setProperty('--tilt-y',((event.clientX-rect.left)/rect.width-.5)*8+'deg'); element.style.setProperty('--tilt-x',(.5-(event.clientY-rect.top)/rect.height)*7+'deg'); });
+  element.addEventListener('pointerleave',() => { element.style.removeProperty('--tilt-x'); element.style.removeProperty('--tilt-y'); });
+}
+function renderModelStatus() { modelStatus.textContent = modelState ? t(modelState) : ''; }
+async function loadModel(name) {
+  const request = ++modelRequest; selectedModel = name;
+  for (const item of modelButtons) item.setAttribute('aria-pressed',String(item.dataset.model === name));
+  modelFallback.src = new URL('assets/'+(name==='phone'?'phone-claw.webp':'relic-empty.webp'),document.baseURI).href;
+  modelState = 'loading'; modelFallback.hidden = false; modelCanvas.hidden = true; modelControls.hidden = true; renderModelStatus();
   try {
-    const { createViewer } = await import('./viewer.js');
-    scene.hidden = false;
-    viewer ??= createViewer(scene);
-    viewer.resize();
-    photo.hidden = true;
-    stage.classList.add('is-viewing');
-    controls.hidden = false;
-    inspect.setAttribute('aria-pressed', 'true');
-    viewerState = 'opened';
-    if (scene.getBoundingClientRect().top < 0) scene.scrollIntoView({ block: 'center' });
-  } catch {
-    scene.hidden = true;
-    viewerState = 'failed';
-  } finally {
-    inspect.disabled = false;
-    renderViewer();
-  }
-});
-left.addEventListener('click', () => viewer.rotate(-.32));
-right.addEventListener('click', () => viewer.rotate(.32));
-light.addEventListener('click', () => {
-  lit = viewer.toggleLight();
-  light.setAttribute('aria-pressed', String(lit));
-  renderViewer();
-});
-
-if (privacy) {
-  document.querySelector('#privacy-open').addEventListener('click', () => privacy.showModal());
-  if (usesFormspree) {
-    legal = { controller: privacy.dataset.controller, contact: privacy.dataset.contact };
-  } else {
-    fetch('/api/privacy').then(response => response.json()).then(data => { legal = data; renderLegal(); }).catch(() => {});
-  }
+    if (!view) { const { createViewer } = await import('./viewer.js?v=e7628ba2f860'); if (request !== modelRequest) return; view ??= createViewer(modelCanvas); view.setPaused(effectsPaused()); }
+    await view.setModel(name);
+    if (request !== modelRequest) return;
+    modelState = 'ready'; modelFallback.hidden = true; modelCanvas.hidden = false; modelControls.hidden = false; scheduleScroll();
+  } catch { if (request !== modelRequest) return; modelState = 'failed'; modelFallback.hidden = false; modelCanvas.hidden = true; modelControls.hidden = true; }
+  renderModelStatus();
 }
-
+for (const item of modelButtons) item.addEventListener('click',() => loadModel(item.dataset.model));
+const observer = new IntersectionObserver(entries => { for (const entry of entries) if (entry.isIntersecting) { observer.disconnect(); if (!modelState) loadModel(selectedModel); } },{rootMargin:'180px'}); observer.observe(inspection);
+document.querySelector('#rotate-left').addEventListener('click',() => view?.rotate(-.42)); document.querySelector('#rotate-right').addEventListener('click',() => view?.rotate(.42));
+for (const link of document.querySelectorAll('.choose-product')) link.addEventListener('click',() => { if (interest && !removalToken) interest.value = link.dataset.product; });
+if (privacy) {
+  document.querySelector('#privacy-open').addEventListener('click',() => privacy.showModal());
+  if (usesFormspree) legal = {controller:privacy.dataset.controller,contact:privacy.dataset.contact};
+  else fetch('/api/privacy').then(response => response.json()).then(data => { legal=data; renderLegal(); }).catch(()=>{});
+}
 if (form && removalToken) {
-  email.disabled = true;
-  form.querySelector('label[for=email]').hidden = email.hidden = true;
-  form.querySelector('.consent').hidden = true;
-  form.elements.consent.disabled = true;
+  for (const name of ['email','interest','consent']) form.elements[name].disabled = true;
+  for (const selector of ['label[for=email]','#email','label[for=interest]','#interest','.consent']) form.querySelector(selector).hidden = true;
   document.querySelector('#waitlist').scrollIntoView();
 }
 renderLanguage();
-
-form?.addEventListener('submit', async event => {
-  event.preventDefault();
-  formState = 'pending';
-  removalLink = '';
-  renderFormStatus();
-  button.disabled = true;
+form?.addEventListener('submit',async event => {
+  event.preventDefault(); formState='pending'; removalLink=''; renderStatus(); submit.disabled=true;
   try {
     let response;
-    if (usesFormspree) {
-      const body = new FormData(form);
-      body.set('lang', lang);
-      response = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body });
-    } else {
-      response = await fetch(removalToken ? '/api/remove' : '/api/waitlist', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(removalToken ? { token: removalToken } : {
-          email: email.value, lang, company: form.elements.company.value, consent: form.elements.consent.checked
-        })
-      });
-    }
-    if (response.ok) {
-      const { token } = usesFormspree ? {} : await response.json();
-      formState = removalToken ? 'removed' : 'success';
-      if (token) removalLink = '/?' + new URLSearchParams({ lang }) + '#remove=' + token;
-      form.reset();
-    } else {
-      formState = response.status === 400 && !removalToken ? 'invalid' : 'error';
-    }
-  } catch {
-    formState = 'error';
-  } finally {
-    button.disabled = formState === 'removed';
-    renderFormStatus();
-  }
+    if (usesFormspree) { const body = new FormData(form); body.set('lang',lang); response = await fetch(form.action,{method:'POST',headers:{Accept:'application/json'},body}); }
+    else response = await fetch(removalToken?'/api/remove':'/api/waitlist',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(removalToken?{token:removalToken}:{email:email.value,lang,company:form.elements.company.value,consent:form.elements.consent.checked,interest:interest.value})});
+    if (response.ok) { const { token } = usesFormspree?{}:await response.json(); formState=removalToken?'removed':'success'; if (token) removalLink='/?'+new URLSearchParams({lang})+'#remove='+token; form.reset(); }
+    else formState=response.status===400&&!removalToken?'invalid':'error';
+  } catch { formState='error'; } finally { submit.disabled=formState==='removed'; renderStatus(); }
 });
