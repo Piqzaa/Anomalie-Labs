@@ -10,9 +10,9 @@
   <meta property="og:description" content="L’étrange prend corps. Découvre les premiers concepts pour ton setup.">
   <meta property="og:image" content="https://anomalielabs.com/assets/relic-in-use.webp">
   <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
-  <link rel="preload" href="./assets/relic-in-use.webp" as="image">
-  <link rel="stylesheet" href="./style.css?v=221206eb4842">
-  <script type="module" src="./app.js?v=9ba50f5b494b"></script>
+  <link rel="preload" href="./assets/relic-studio.webp" as="image">
+  <link rel="stylesheet" href="./style.css?v=789af145ec7b">
+  <script type="module" src="./app.js?v=013e9f4f66a5"></script>
 </head>
 <body>
   <header class="top wrap">
@@ -28,41 +28,40 @@
     <section class="hero lab-band" data-ambient aria-labelledby="title">
       <div class="hero-ambient" aria-hidden="true"></div><div class="hero-grid" aria-hidden="true"></div>
       <div class="hero-inner wrap">
-        <div class="hero-copy" data-depth="-0.18">
+        <div class="hero-copy">
           <p class="eyebrow"><span class="dot"></span><span data-i="classification">L’ÉTRANGE PREND CORPS</span></p>
           <h1 id="title"><span data-i="titleFirst">Ton setup.</span><strong data-i="titleSecond">Une anomalie.</strong></h1>
           <p class="hero-desc" data-i="intro">Des accessoires sculptés pour ton casque, ta manette et ton téléphone.</p>
-          <div class="hero-actions"><a class="primary" href="#waitlist" data-i="join">Accès anticipé</a><a class="secondary" href="#collection" data-i="discover">Découvrir les concepts ↓</a></div>
+          <div class="hero-actions"><a class="primary" href="#waitlist" data-i="join">Accès anticipé</a><a class="secondary" href="#inspection" data-i="discover">Explorer en 3D ↓</a></div>
           <p class="hero-note" data-i="heroNote">Inscris-toi pour découvrir les premiers prototypes. Gratuit, sans commande.</p>
         </div>
-        <figure class="hero-figure" data-depth="0.16">
-          <div class="hero-orbit orbit-one" aria-hidden="true"></div><div class="hero-orbit orbit-two" aria-hidden="true"></div>
-          <div class="hero-image" data-tilt><img src="./assets/relic-in-use.webp" alt="Concept IA du support sculpté autour d’un casque et d’une manette" data-alt="heroAlt" width="1312" height="1199" fetchpriority="high"><div class="image-scan" aria-hidden="true"></div></div>
+        <figure class="hero-figure">
+          <div class="hero-image"><img src="./assets/relic-studio.webp" alt="Concept IA du support sculpté autour d’un casque et d’une manette" data-alt="heroAlt" width="1448" height="1086" fetchpriority="high"></div>
           <figcaption class="hero-caption"><span data-i="featured">SUPPORT CASQUE + MANETTE</span><span data-i="concept">CONCEPT IA</span></figcaption>
         </figure>
       </div>
-      <a class="scroll-hint" href="#collection"><span aria-hidden="true"></span><span data-i="scroll">Explorer</span></a>
+      <a class="scroll-hint" href="#inspection"><span aria-hidden="true"></span><span data-i="scroll">Explorer</span></a>
+    </section>
+    <section class="inspection" id="inspection" aria-labelledby="inspection-title">
+      <div class="inspection-scene">
+        <div class="inspection-grid" aria-hidden="true"></div><div class="inspection-glow" aria-hidden="true"></div>
+        <div class="inspection-inner wrap">
+          <div class="inspection-text"><p class="eyebrow"><span class="dot"></span><span data-i="inspectionLabel">INSPECTION 3D</span></p><h2 id="inspection-title" data-i="inspectionTitle">Sous tous les angles.</h2><p data-i="inspectionBody">Explore les sculptures numériques de recherche. Les détails et les proportions évolueront avant fabrication.</p><div class="model-switch" role="group" aria-label="Modèle 3D / 3D model"><button data-model="relic" aria-pressed="true" data-i="relicShort">Double support</button><button data-model="phone" aria-pressed="false" data-i="phoneShort">Téléphone</button></div><div class="model-controls" hidden><button id="rotate-left" type="button" aria-label="Pivoter à gauche">←</button><button id="rotate-right" type="button" aria-label="Pivoter à droite">→</button><button id="gear-toggle" type="button" aria-pressed="true" data-i="showGear">Casque + manette</button></div><p class="model-status" role="status" id="model-status"></p><p class="hero-note" data-i="modelNote">Maillages IA colorisés · accessoires 3D indicatifs</p></div>
+          <div class="model-stage"><div class="model-orbit" aria-hidden="true"></div><img id="model-fallback" src="./assets/relic-in-use.webp" alt="" loading="lazy"><div id="model-canvas" aria-hidden="true"></div><div class="model-readout" aria-hidden="true"><span>ANOMALIE LABS</span><span>3D / 360°</span></div></div>
+        </div>
+      </div>
     </section>
     <section id="collection" class="collection wrap" aria-labelledby="collection-title">
       <div class="section-heading"><p class="eyebrow"><span class="dot"></span><span data-i="navCollection">Collection</span></p><h2 id="collection-title" data-i="collectionTitle">Deux anomalies à découvrir.</h2><p data-i="collectionBody">Un univers graphite et violet, imaginé pour transformer les objets de ton quotidien.</p></div>
       <div class="product-grid">
         <article class="product-card" data-scroll-card>
-          <div class="product-photo" data-tilt><img src="./assets/relic-empty.webp" alt="Concept IA du support casque et manette à vide" data-alt="emptyAlt" width="1254" height="1254" loading="lazy"><span class="concept-label" data-i="concept">CONCEPT IA</span></div>
+          <div class="product-photo relic-photo"><img data-product-view="equipped" src="./assets/relic-in-use.webp" alt="Concept IA du support avec casque et manette" data-alt="heroAlt" width="1312" height="1199" loading="lazy"><img data-product-view="empty" src="./assets/relic-empty.webp" alt="Concept IA du support casque et manette à vide" data-alt="emptyAlt" width="1254" height="1254" loading="lazy" hidden><span class="concept-label" data-i="concept">CONCEPT IA</span><div class="photo-switch" role="group" aria-label="Vue du support / Stand view"><button type="button" data-photo="equipped" aria-pressed="true" data-i="equipped">Équipé</button><button type="button" data-photo="empty" aria-pressed="false" data-i="empty">À vide</button></div></div>
           <div class="product-copy"><div><p class="product-meta" data-i="development">EN DÉVELOPPEMENT</p><h3 data-i="relicTitle">Support casque + manette</h3></div><p data-i="relicBody">Une colonne osseuse, des griffes et un socle sculpté pour donner à ton équipement sa place.</p><a class="secondary choose-product" href="#waitlist" data-product="relic" data-i="interested">Ce concept m’intéresse ↗</a></div>
         </article>
         <article class="product-card" data-scroll-card>
           <div class="product-photo" data-tilt><img src="./assets/phone-claw.webp" alt="Concept IA de griffes sculptées tenant un smartphone" data-alt="phoneAlt" width="1122" height="1402" loading="lazy"><span class="concept-label" data-i="concept">CONCEPT IA</span></div>
           <div class="product-copy"><div><p class="product-meta" data-i="development">EN DÉVELOPPEMENT</p><h3 data-i="phoneTitle">Support téléphone</h3></div><p data-i="phoneBody">Une main surgie de la roche, des ongles violets et un emplacement pour ton écran.</p><a class="secondary choose-product" href="#waitlist" data-product="phone" data-i="interested">Ce concept m’intéresse ↗</a></div>
         </article>
-      </div>
-    </section>
-    <section class="inspection" id="inspection" aria-labelledby="inspection-title">
-      <div class="inspection-scene">
-        <div class="inspection-grid" aria-hidden="true"></div><div class="inspection-glow" aria-hidden="true"></div>
-        <div class="inspection-inner wrap">
-          <div class="inspection-text"><p class="eyebrow"><span class="dot"></span><span data-i="inspectionLabel">INSPECTION 3D</span></p><h2 id="inspection-title" data-i="inspectionTitle">Sous tous les angles.</h2><p data-i="inspectionBody">Explore les sculptures numériques de recherche. Les détails et les proportions évolueront avant fabrication.</p><div class="model-switch" role="group" aria-label="Modèle 3D / 3D model"><button data-model="relic" aria-pressed="true" data-i="relicShort">Double support</button><button data-model="phone" aria-pressed="false" data-i="phoneShort">Téléphone</button></div><div class="model-controls" hidden><button id="rotate-left" type="button" aria-label="Pivoter à gauche" >←</button><button id="rotate-right" type="button" aria-label="Pivoter à droite">→</button></div><p class="model-status" role="status" id="model-status"></p><p class="hero-note" data-i="modelNote">Maillages de concept IA · rendu 3D simplifié</p></div>
-          <div class="model-stage"><div class="model-orbit" aria-hidden="true"></div><img id="model-fallback" src="./assets/relic-empty.webp" alt="" loading="lazy"><div id="model-canvas" aria-hidden="true"></div><div class="model-readout" aria-hidden="true"><span>ANOMALIE LABS</span><span>3D / 360°</span></div></div>
-        </div>
       </div>
     </section>
     <section class="archive wrap" id="watcher" aria-labelledby="watcher-title">
